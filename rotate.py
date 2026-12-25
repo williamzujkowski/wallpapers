@@ -28,8 +28,7 @@ def apply_settings(pending: dict[str, str], uri: str) -> None:
     except (CalledProcessError, OSError, RuntimeError):
         for key in reversed(attempted):
             try:
-                if setting("get", key) != pending[key]:
-                    setting("set", key, pending[key])
+                setting("set", key, pending[key])
                 if setting("get", key) != pending[key]:
                     raise RuntimeError(f"GNOME did not restore {key}")
             except (CalledProcessError, OSError, RuntimeError) as failure:
