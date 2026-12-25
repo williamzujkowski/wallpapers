@@ -23,7 +23,7 @@ Choose a file from `images/` in your desktop settings. Run `git pull --ff-only` 
 
 ## Rotate on GNOME
 
-The slideshow targets Ubuntu Desktop 22.04, 24.04 and 26.04 with GNOME. It was tested on Ubuntu 26.04.1. Run this from the checkout as your signed-in desktop user with Python 3 and `gsettings` installed. On other desktop environments, select the `images/` folder in your wallpaper settings if folder rotation is available.
+The slideshow targets Ubuntu Desktop 22.04, 24.04 and 26.04 with GNOME. It was tested on Ubuntu 26.04.1. Run this from the checkout as your signed-in desktop user with Python 3.10 or later and `gsettings` installed. On other desktop environments, select the `images/` folder in your wallpaper settings if folder rotation is available.
 
 ```sh
 /usr/bin/python3 rotate.py
