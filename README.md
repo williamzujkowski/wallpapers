@@ -1,0 +1,32 @@
+# Wallpapers
+
+Six scenes of imagined worlds, from a server hall lit in amber to a city built around a circular fortress. I created these images with OpenAI and Google Gemini on December 25, 2026.
+
+Click a preview to open the full-resolution file.
+
+| | |
+| --- | --- |
+| [![Amber Signal in the Server Hall](previews/amber-signal-in-the-server-hall.jpg)](images/amber-signal-in-the-server-hall.png)<br>**Amber Signal in the Server Hall** · 1672 × 941 | [![Canyon of Books in Blue Light](previews/canyon-of-books-in-blue-light.jpg)](images/canyon-of-books-in-blue-light.png)<br>**Canyon of Books in Blue Light** · 1672 × 941 |
+| [![Crystalline Web of Emergent Intelligence](previews/crystalline-web-of-emergent-intelligence.jpg)](images/crystalline-web-of-emergent-intelligence.png)<br>**Crystalline Web of Emergent Intelligence** · 1672 × 941 | [![Citadel at Dusk](previews/citadel-at-dusk.jpg)](images/citadel-at-dusk.jpeg)<br>**Citadel at Dusk** · 2688 × 1512 |
+| [![Suspended Worlds of the Sandbox](previews/suspended-worlds-of-the-sandbox.jpg)](images/suspended-worlds-of-the-sandbox.png)<br>**Suspended Worlds of the Sandbox** · 1672 × 941 | [![The Luminous Machine Council](previews/the-luminous-machine-council.jpg)](images/the-luminous-machine-council.png)<br>**The Luminous Machine Council** · 1672 × 941 |
+
+## Get the collection
+
+Clone the repository on a computer with access to your GitHub account.
+
+```sh
+git clone git@github.com:williamzujkowski/wallpapers.git
+cd wallpapers
+```
+
+Choose a file from `images/` in your desktop settings. Run `git pull --ff-only` from this folder to get updates.
+
+## Rotate on GNOME
+
+Run this from the checkout in your desktop session with Python 3 and GNOME Settings installed.
+
+```sh
+python3 rotate.py
+```
+
+The slideshow cycles through the images alphabetically every 30 minutes with a five-second fade. It uses the same collection in light and dark mode. Run the command again after moving the checkout or adding images. To stop rotation, choose another background in **Settings → Appearance**.
