@@ -12,10 +12,10 @@ Click a preview to open the full-resolution file.
 
 ## Get the collection
 
-Clone the repository on a computer with access to your GitHub account.
+Clone the public repository over HTTPS.
 
 ```sh
-git clone git@github.com:williamzujkowski/wallpapers.git
+git clone https://github.com/williamzujkowski/wallpapers.git
 cd wallpapers
 ```
 
@@ -23,7 +23,7 @@ Choose a file from `images/` in your desktop settings. Run `git pull --ff-only` 
 
 ## Rotate on GNOME
 
-Run this from the checkout in your desktop session with Python 3 and GNOME Settings installed.
+The slideshow targets Ubuntu Desktop 22.04, 24.04 and 26.04 with GNOME. It was tested on Ubuntu 26.04.1. Run this from the checkout as your signed-in desktop user with Python 3 and `gsettings` installed. On other desktop environments, select the `images/` folder in your wallpaper settings if folder rotation is available.
 
 ```sh
 python3 rotate.py
