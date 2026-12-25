@@ -1,5 +1,6 @@
 """Install a GNOME slideshow for this checkout."""
 
+from argparse import ArgumentParser
 from pathlib import Path
 from subprocess import run
 from tempfile import NamedTemporaryFile
@@ -7,6 +8,11 @@ from xml.etree import ElementTree as xml
 
 
 def main() -> None:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="Report pending changes only"
+    )
+    args = parser.parse_args()
     folder = Path(__file__).resolve().parent / "images"
     pictures = sorted(
         str(path)
@@ -35,22 +41,42 @@ def main() -> None:
         xml.SubElement(fade, "to").text = pictures[(index + 1) % len(pictures)]
 
     target = Path.home() / ".local/share/backgrounds/william-wallpapers.xml"
-    target.parent.mkdir(parents=True, exist_ok=True)
     xml.indent(background)
-    with NamedTemporaryFile(dir=target.parent, delete=False) as output:
-        temporary = Path(output.name)
-        try:
-            xml.ElementTree(background).write(output, encoding="utf-8")
-            output.close()
-            temporary.replace(target)
-        finally:
-            temporary.unlink(missing_ok=True)
+    content = xml.tostring(background, encoding="utf-8")
+    needs_write = not target.exists() or target.read_bytes() != content
+    schema = "org.gnome.desktop.background"
+    pending = []
     for key in ("picture-uri", "picture-uri-dark"):
+        current = run(
+            ["gsettings", "get", schema, key],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        if current.stdout.strip() != repr(target.as_uri()):
+            pending.append(key)
+    if not needs_write and not pending:
+        print("unchanged")
+        return
+    if args.check:
+        print("would change")
+        return
+    if needs_write:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=target.parent, delete=False) as output:
+            temporary = Path(output.name)
+            try:
+                output.write(content)
+                output.close()
+                temporary.replace(target)
+            finally:
+                temporary.unlink(missing_ok=True)
+    for key in pending:
         run(
-            ["gsettings", "set", "org.gnome.desktop.background", key, target.as_uri()],
+            ["gsettings", "set", schema, key, target.as_uri()],
             check=True,
         )
-    print(f"Installed {len(pictures)} wallpapers in {target}")
+    print("changed")
 
 
 if __name__ == "__main__":

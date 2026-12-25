@@ -29,4 +29,4 @@ The slideshow targets Ubuntu Desktop 22.04, 24.04 and 26.04 with GNOME. It was t
 /usr/bin/python3 rotate.py
 ```
 
-The slideshow cycles through the images alphabetically every 30 minutes with a five-second fade. It uses the same collection in light and dark mode. Run the command again after moving the checkout or adding images. To stop rotation, choose another background in **Settings → Appearance**.
+The slideshow cycles through the images alphabetically every 30 minutes with a five-second fade. It uses the same collection in light and dark mode. Run the command again after moving the checkout or adding images. Use `/usr/bin/python3 rotate.py --check` to preview changes without writing settings. To stop rotation, choose another background in **Settings → Appearance**.
